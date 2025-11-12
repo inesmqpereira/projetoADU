@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Persona Card</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+  <!-- Menu de Definições de Acessibilidade -->
+  <nav class="top-menu" role="navigation" aria-label="Accessibility settings menu">
+    <div class="menu-icons-container">
+
+      <!-- Áudio -->
+      <div class="menu-item">
+        <!-- Botão principal de áudio -->
+        <button class="menu-icon" id="audioIcon" aria-label="Configurações de leitura em voz alta" aria-haspopup="true"
+          aria-expanded="false">
+          <img src="icones/audio.png" alt="Ícone de configurações de leitura em voz alta">
+        </button>
+        <p id="audioLabel">Reading</p>
+
+        <!-- Dropdown de configurações de áudio -->
+        <div class="settings-dropdown" id="audioDropdown" role="menu" aria-label="Audio settings menu">
+          <!-- Controlos de áudio -->
+          <div class="dropdown-item" role="menuitem">
+            <div class="audio-controls">
+              <span class="audio-label">Sound controls</span>
+              <div class="audio-buttons">
+                <button id="playAudioBtn" aria-label="Iniciar leitura">
+                  <img src="icones/play.png" alt="Play">
+                </button>
+                <button id="pauseAudioBtn" aria-label="Pausar leitura">
+                  <img src="icones/pausa.png" alt="Pause">
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Velocidade de leitura -->
+          <div class="dropdown-item" role="menuitem">
+            <label for="speechRateSelector">Select the speed</label>
+            <select id="speechRateSelector" aria-label="Audio speed selector">
+              <option value="0.50">0.50x</option>
+              <option value="0.75" selected>0.75x</option>
+              <option value="1">1x</option>
+              <option value="1.25">1.25x</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Texto -->
+      <div class="menu-item">
+        <button class="menu-icon" id="textoIcon" aria-label="Configurações de texto" aria-haspopup="true"
+          aria-expanded="false">
+          <img src="icones/texto.png" alt="Ícone de configurações de texto">
+        </button>
+        <p id="textoLabel">Text preferences</p>
+
+        <!-- Dropdown de configurações de texto -->
+        <div class="settings-dropdown" id="textoDropdown" role="menu" aria-label="Text settings menu">
+          <div class="dropdown-item" role="menuitem">
+            <label for="fontSelector">Select the font type</label>
+            <select id="fontSelector" name="fontSelector">
+              <option value="Arial, sans-serif">Arial</option>
+              <option value="Verdana, sans-serif">Verdana</option>
+              <option value="Tahoma, sans-serif">Tahoma</option>
+            </select>
+          </div>
+
+          <!-- Zoom de texto -->
+          <div class="dropdown-item" role="menuitem">
+            <label for="zoomValue">Text size</label>
+            <div class="zoom-controls">
+              <button id="zoomOut" aria-label="Diminuir texto">–</button>
+              <span id="zoomValue" aria-live="polite">100%</span>
+              <button id="zoomIn" aria-label="Aumentar texto">+</button>
+            </div>
+          </div>
+
+          <!-- Espaçamento entre palavras -->
+          <div class="dropdown-item" role="menuitem">
+            <label for="wordSpacingSelector">Word spacing</label>
+            <select id="wordSpacingSelector" name="wordSpacingSelector">
+              <option value="normal" selected>Normal</option>
+              <option value="0.2em">Small</option>
+              <option value="0.4em">Medium</option>
+              <option value="0.6em">Large</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Idioma -->
+      <div class="menu-item">
+        <button class="menu-icon" id="idiomaIcon" aria-label="Configurações de idioma" aria-haspopup="true"
+          aria-expanded="false">
+          <img src="icones/idioma.png" alt="Ícone de configurações de idioma">
+        </button>
+        <p id="idiomaLabel">Language</p>
+
+        <!-- Dropdown de seleção de idioma -->
+        <div class="settings-dropdown" id="idiomaDropdown" role="menu" aria-label="Language settings menu">
+          <div class="dropdown-item" role="menuitem">
+            <label for="languageSelector">Select the language</label>
+            <select id="languageSelector">
+              <option value="en">English</option>
+              <option value="pt">Português</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tema da página -->
+      <div class="menu-item">
+        <button class="menu-icon" id="fundoIcon" aria-label="Configurações de fundo" aria-haspopup="true"
+          aria-expanded="false">
+          <img src="icones/fundo.png" alt="Ícone de temas de página">
+        </button>
+        <p id="fundoLabel">Page colors</p>
+
+        <!-- Dropdown de seleção de cores/tema -->
+        <div class="background-dropdown" id="backgroundDropdown" role="menu" aria-label="Background settings menu">
+          <div class="dropdown-item" role="menuitem">
+            <label for="themeSelector">Select the page colors</label>
+            <select id="themeSelector" name="themeSelector">
+              <option value="default" data-body="#f1dec6" data-menu="#f9ebdb">Default</option>
+              <option value="focus" data-body="#d5e8f5ff" data-menu="#e3f2fd">Focus</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- Conteúdo Principal -->
+  <main>
+    <article class="card" aria-label="Accessible persona card">
+
+      <!-- Título do card -->
+      <div id="titulo" class="image">
+        <h1>Grandmother with vision problems</h1>
+      </div>
+
+      <!-- Ilustração -->
+      <div id="imagem" class="image">
+        <img src="illustration.png" alt="A avó Carol está sentada num sofá com o seu computador e o seu gato ao colo.">
+      </div>
+
+      <!-- Texto dividido em secções -->
+      <div id="texto" class="text">
+        <section aria-labelledby="sec1">
+          <h2 id="sec1">Loves reading</h2>
+          <p>Carol loves reading, but lately her eyes don’t see so well. She tried audiobooks, but she didn’t enjoy
+            them.</p>
+        </section>
+        <section aria-labelledby="sec2">
+          <h2 id="sec2">Using the computer</h2>
+          <p>Carol started using a computer for her work. She likes it because it helps her do the same tasks she did
+            before.</p>
+        </section>
+        <section aria-labelledby="sec3">
+          <h2 id="sec3">Doing tasks online</h2>
+          <p>Carol likes getting emails from her family and friends. She also enjoys reading short online articles.
+            Carol learned she can buy some things online for less money.</p>
+        </section>
+        <section aria-labelledby="sec4">
+          <h2 id="sec4">Reading is hard</h2>
+          <p>The hardest part is reading small text. She can make letters bigger on some websites, but not all.
+            Her hands are a bit shaky, so clicking small buttons can be tricky.</p>
+        </section>
+        <section aria-labelledby="sec5">
+          <h2 id="sec5">Favorite devices</h2>
+          <p>Carol likes her old phone with big buttons. It is easy to use. As her eyes get weaker, she worries about
+            using the computer. Light gray letters on a white screen are very hard for her to see.</p>
+        </section>
+      </div>
+
+    </article>
+  </main>
+
+  <script src="index.js" defer></script>
+</body>
+
+</html>
